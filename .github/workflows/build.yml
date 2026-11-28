@@ -2,12 +2,8 @@ name: Build Nova AI APK
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
@@ -21,32 +17,26 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
       - name: Cai Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          api-level: 35
-          build-tools: 35.0.0
-          packages: platform-tools platforms;android-35 build-tools;35.0.0
-          accept-android-sdk-licenses: true
 
-      - name: Cai Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.9
-
-      - name: Kiem tra Android SDK
+      - name: Cai Android SDK packages
         run: |
-          sdkmanager --list
-          adb version
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Chap nhan SDK licenses
+        run: yes | sdkmanager --licenses
+
+      - name: Cap quyen Gradle
+        run: chmod +x gradlew
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Luu APK
         uses: actions/upload-artifact@v4
         with:
           name: Nova-AI-APK
           path: app/build/outputs/apk/debug/*.apk
-          
