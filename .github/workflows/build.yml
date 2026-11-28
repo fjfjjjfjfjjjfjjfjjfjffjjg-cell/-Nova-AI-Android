@@ -13,6 +13,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+
     steps:
       - name: Lay ma nguon
         uses: actions/checkout@v4
@@ -24,12 +27,9 @@ jobs:
           java-version: '17'
 
       - name: Cai Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Cai Android SDK 35
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
           yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Cai Gradle
         uses: gradle/actions/setup-gradle@v4
